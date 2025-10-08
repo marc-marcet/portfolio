@@ -1,0 +1,24 @@
+RewriteEngine On
+
+# Remove www
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+# Force HTTPS
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Allow URLs without .html
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^([^/]+)/?$ $1.html [L]
+
+# Custom 404 page
+ErrorDocument 404 /404.html
+
+# Deny access to .htaccess itself
+<Files ".htaccess">
+  Require all denied
+</Files>
+
+# Redirect golf paths
+RedirectMatch 301 ^/golf/(.*)$ /storage/golf/$1

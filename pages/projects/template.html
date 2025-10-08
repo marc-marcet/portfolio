@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Title</title>
+    <link rel="stylesheet" href="../../assets/css/variables.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/project-template.css">
+</head>
+<body>
+
+    <header class="project-header">
+        <div class="background-image"></div>
+        <h1 class="project-title">Project Title</h1>
+    </header>
+
+    <main class="project-content">
+        <section class="project-description">
+            <p>This is a short description of the project. It explains what the project is about, what technologies were used, and what I learned from it.</p>
+        </section>
+
+        <section class="project-video">
+            <video controls width="100%">
+                <!-- Provide a source for the video -->
+                <source src="../../assets/vid/brick_99.webm" type="video/webm">
+                Your browser does not support the video tag.
+            </video>
+        </section>
+
+        <section class="project-skills">
+            <div class="skills-container">
+                <!-- Skills will be dynamically added here -->
+            </div>
+        </section>
+
+        <section class="project-cta">
+            <a href="#" class="cta-button" target="_blank">View Project</a>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const skills = [
+                { name: 'Python', img: '../../assets/img/skills/python.svg' },
+                { name: 'Flask', img: '../../assets/img/skills/flask.svg' },
+                { name: 'FastAPI', img: '../../assets/img/skills/fastapi.svg' },
+                { name: 'Vue.js', img: '../../assets/img/skills/vue.svg' },
+                { name: 'Git', img: '../../assets/img/skills/git.svg' }
+            ];
+            const skillsContainer = document.querySelector('.skills-container');
+            skillsContainer.innerHTML = ''; // Clear existing skills
+
+            skills.forEach(skill => {
+                const skillElement = document.createElement('div');
+                skillElement.classList.add('skill-item');
+
+                const img = document.createElement('img');
+                img.src = skill.img;
+                img.alt = skill.name;
+
+                const tooltip = document.createElement('span');
+                tooltip.classList.add('skill-tooltip');
+                tooltip.textContent = skill.name;
+
+                skillElement.appendChild(img);
+                skillElement.appendChild(tooltip);
+                skillsContainer.appendChild(skillElement);
+            });
+        });
+    </script>
+
+</body>
+</html>

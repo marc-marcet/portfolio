@@ -1,0 +1,389 @@
+/* Particles background styles */
+#particles-js {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+}
+
+html {
+    background-color: #8dcefe;
+    overflow-x: hidden;
+}
+
+body > .container {
+    position: relative;
+    z-index: 1;
+}
+
+
+body {
+    font-family: 'Raleway', 'Roboto', sans-serif;
+    padding: 40px;
+    background: var(--bg, #fff);
+    background-image: url('/assets/img/skills-gradient.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    color: var(--color-text, #333);
+    margin: 0;
+    overflow-x: hidden;
+}
+
+
+.container {
+    margin: 0 auto;
+    max-width: 1000px;
+    width: 100%;
+    box-sizing: border-box;
+    background: rgba(245, 251, 255, 0.65); /* semi-transparent */
+    border: 1px solid var(--accent-color, #a6d3f0);
+    border-radius: 14px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+    padding: 40px;
+}
+
+.skills-flex-row {
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+    margin-top: 10px;
+}
+
+.skills-input-col {
+    flex: 1 1 320px;
+    min-width: 100px;
+    max-width: 260px;
+    height: 100%;
+    margin-top: 16px;
+}
+
+.skills-output-col {
+    flex: 2 1 0;
+    min-width: 0;
+}
+
+textarea#skillInput {
+    height: 320px;
+    min-height: 200px;
+    max-height: 1000px;
+    width: 100%;
+    resize: vertical;
+}
+
+@media (max-width: 900px) {
+    .skills-flex-row {
+        flex-direction: column;
+        gap: 16px;
+    }
+    .skills-input-col, .skills-output-col {
+        max-width: 100%;
+    }
+    .skills-input-col {
+        margin-top: 0px;
+        width: 100%;
+        max-height: 160px;
+    }
+    textarea#skillInput {
+        height: 170px;
+        min-height: 120px;
+        /* padding: 0; */
+        margin: 0;
+    }
+}
+
+h1 {
+    font-family: 'Raleway', 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 26px;
+    text-align: left;
+    color: #4f68bccd;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 8px;
+}
+
+textarea {
+    width: 100%;
+    height: 80px;
+    margin-bottom: 15px;
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid #bbb;
+    border-radius: 8px;
+    font-family: inherit;
+    box-sizing: border-box;
+    resize: vertical;
+
+    width: 100%;
+    line-height: 18px;
+    padding: 0.5rem 1rem;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    outline: none;
+    color: #0d0c22;
+    transition: .3s ease;
+    border: 2px solid #6d8ecb39;
+}
+textarea::placeholder {
+    color: #9e9ea7;
+}
+textarea:focus, textarea:hover {
+    outline: none;
+    border-color: rgba(76, 158, 234, 0.4);
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(76, 123, 234, 0.1);
+}
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 14px;
+}
+
+/* Custom filter label styling */
+    /* Custom filter label styling */
+.filters label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    background: var(--light-color, #e3f2fd);
+    border: 1.5px solid var(--accent-color, #90caf9);
+    border-radius: 20px;
+    padding: 7px 18px 7px 12px;
+    font-weight: 500;
+    color: var(--color-headings, #1976d2);
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+    box-shadow: 0 1px 4px rgba(25, 118, 210, 0.07);
+    user-select: none;
+    margin: 0;
+    position: relative;
+    font-family: 'Raleway', 'Roboto', sans-serif;
+}
+
+.filters label:hover {
+    background: var(--accent-color, #bbdefb);
+    border-color: var(--color-headings, #42a5f5);
+    color: var(--main-color-dark, #0d47a1);
+}
+/* Hide the native checkbox */
+.filters input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    margin: 0;
+    pointer-events: none;
+}
+
+/* Style label as selected when checkbox is checked */
+.filters input[type="checkbox"]:checked + label,
+.filters label.selected {
+    background: var(--main-color-dark, #1976d2);
+    border-color: var(--main-color-light, #0d47a1);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(25, 118, 210, 0.13);
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.skill {
+    padding: 10px 16px;
+    border-radius: 14px;
+    background: #fff;
+    border: 1px solid var(--accent-color-3, #ddd);
+    font-size: 14px;
+    font-family: 'Raleway', 'Roboto', sans-serif;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.skill:hover {
+    background-color: var(--light-color, #f5f5f5);
+}
+
+
+.skill.green {
+    background: #d0f7f2;
+    border: 2px solid #1b8c7d;
+    color: #0b4f45;
+    font-weight: bold;
+}
+
+.skill.green:hover {
+    background-color: #b8f2ea;
+    border-color: #146b60;
+}
+
+.skill.red {
+    background: #ffebee;
+    border: 2px solid #c62828;
+    color: #b71c1c;
+    font-weight: bold;
+}
+
+.skill.red:hover {
+    background-color: #ffd8dc;
+    border-color: #a91f1f;
+}
+
+hr {
+    width: 100%;
+    border: 0;
+    height: 1px;
+    background: #a6d3f0;
+    margin: 10px 0;
+}
+
+/* Tooltips */
+.tooltip {
+    position: relative;
+    display: inline-block;
+}
+.tooltip .tooltiptext {
+    visibility: hidden;
+    width: max-content;
+    max-width: 260px;
+    background: #23272f;
+    color: #f3f6fa;
+    text-align: left;
+    border-radius: 9px;
+    border: 1.5px solid #222b36;
+    padding: 10px;
+    position: absolute;
+    z-index: 10;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 0.2s;
+    font-size: 13px;
+    font-family: 'Poppins', 'Roboto', sans-serif;
+    font-weight: 400;
+    box-shadow: 0 4px 16px rgba(20, 24, 31, 0.22), 0 1.5px 4px rgba(20, 24, 31, 0.13);
+    pointer-events: none;
+    line-height: 1.5;
+}
+.tooltip:hover .tooltiptext {
+    visibility: visible;
+    opacity: 1;
+}
+.tooltip .tooltiptext .tt-section {
+    margin-bottom: 6px;
+    padding-top: 4px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.tooltip .tooltiptext .tt-section:last-child,
+.tooltip .tooltiptext .tt-section:first-child {
+    border-bottom: none;
+    margin-bottom: 5px;
+}
+.tooltip .tt-label {
+    color: #90caf9;
+    font-weight: 600;
+    font-size: 12px;
+    margin-right: 4px;
+    letter-spacing: 0.5px;
+}
+.tooltip .tt-value {
+    color: #f3f6fa;
+    font-weight: 500;
+    font-size: 13px;
+}
+.tooltip .tt-desc {
+    color: #dfedff;
+    font-weight: 400;
+    font-size: 10px;
+}
+/* Category tag style for tooltip */
+.tt-cat-tag {
+    display: inline-block;
+    background: #1e293b;
+    color: #90caf9;
+    border-radius: 12px;
+    padding: 2px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-right: 4px;
+    margin-bottom: 2px;
+    border: 1px solid #334155;
+    letter-spacing: 0.2px;
+    box-shadow: 0 1px 2px rgba(20,24,31,0.07);
+    transition: background 0.2s, color 0.2s;
+    cursor: default;
+}
+.tt-cat-tag:last-child {
+    margin-right: 0;
+}
+/* Proficiency number larger */
+.tt-prof-num {
+    font-size: 1.5em;
+    font-weight: 700;
+    color: #ffd600;
+    margin-right: 2px;
+    vertical-align: middle;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 0;
+        margin: 0;
+    }
+    .container {
+        border-radius: 0;
+        padding: 20px;
+        border: 4px solid var(--accent-color-3, #a6d3f0);
+    }
+    .filters label {
+        margin: 0;
+        padding: 6px 12px;
+    }
+    .skill {
+        padding: 5px 10px;
+    }
+}
+
+
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--light-color, #e3f2fd);
+    color: #4f68bccd;
+    text-decoration: none;
+    font-family: 'Poppins', 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
+    border-radius: 6px;
+    padding: 7px 18px 7px 12px;
+    box-shadow: 0 2px 8px rgba(25, 118, 210, 0.07);
+    transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+    border: 2px solid var(--accent-color-3, #90caf9);
+    outline: none;
+}
+.back-btn:hover, .back-btn:focus {
+    background: var(--main-color-dark, #1976d2);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(25, 118, 210, 0.13);
+    border-color: var(--main-color-light, #0d47a1);
+}
+.back-arrow {
+    font-size: 1.2em;
+    margin-right: 4px;
+    line-height: 1;
+    display: inline-block;
+    vertical-align: middle;
+}

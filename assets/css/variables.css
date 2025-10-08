@@ -1,0 +1,66 @@
+@font-face {
+    font-family: "Raleway";
+    src: url("/assets/fonts/raleway/Raleway-VariableFont_wght.ttf") format("truetype");
+    font-weight: 100 900;
+    /* Enables full weight range */
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Raleway";
+    src: url("/assets/fonts/raleway/fonts/Raleway-Italic-VariableFont_wght.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+
+html {
+    --bg: #f3f5f800;
+    --bg-panel: #EBEBEB;
+    --bg-panel-light: #eff0ff;
+    --color-headings: #0077FF;
+    --color-text: #333333;
+    --main-color-light: #444b96;
+    --main-color-dark: #282c5b;
+
+    --color-preloader: #fff;
+    --grey-color: #a1a9b0;
+    --university-bg-color: #e2e5e6;
+    --accent-color: #96d1ff;
+    --accent-color-2: #ffe800;
+    --accent-color-3: #6D8ECB;
+    --disabled-color: #afa276;
+    --light-color: #e3f7fc;
+    --text-color-light: #e0dcff;
+    --text-color-dark: #353535;
+    --white-shadow: rgba(255, 255, 255, .8);
+
+    --carousel-text: rgba(100, 100, 128, 0.65);
+}
+
+html[data-theme='dark'] {
+    --bg: #33333300;
+    --bg-panel: #434343;
+    --bg-panel-light: #525257;
+    --color-headings: #3694FF;
+    --color-text: #B5B5B5;
+
+    --main-color-light: #4d549e;
+    --main-color-dark: #1a1d3d;
+
+    --color-preloader: #000;
+    --grey-color: #7b8187;
+    --university-bg-color: #909a9f;
+    --accent-color: #6e9bbd;
+    --accent-color-2: #ffe800;
+    --accent-color-3: #556f9f;
+    --disabled-color: #afa276;
+    --light-color: #353c3d;
+    --text-color-light: #e0dcff;
+    --text-color-dark: #ededed;
+    --white-shadow: rgba(96, 96, 96, .8);
+
+    --carousel-text: rgba(32, 32, 92, 0.65);
+}

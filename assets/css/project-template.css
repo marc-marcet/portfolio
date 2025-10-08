@@ -1,0 +1,141 @@
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background-color: #1a1a2e; /* Dark very slightly purple */
+    color: #e0e0e0; /* Lighter text for dark bg */
+}
+
+.project-header {
+    position: relative;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    overflow: hidden; /* For parallax */
+}
+
+.project-header .background-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../../assets/img/portfolio/portfolio-01-large.jpg'); /* Placeholder */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Parallax effect */
+    filter: brightness(0.4);
+    z-index: -1;
+}
+
+.project-title {
+    font-size: 4rem;
+    font-weight: bold;
+    color: #FFFFFF;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.project-content {
+    padding: 40px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: white;
+}
+
+.project-content section {
+    margin-bottom: 40px;
+}
+
+.project-content h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+.project-description p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.project-video video {
+    max-width: 100%;
+    border-radius: 8px;
+}
+
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+}
+
+.skill-item {
+    position: relative;
+}
+
+.skill-item img {
+    height: 40px;
+    transition: transform 0.2s ease-in-out;
+}
+
+.skill-item img:hover {
+    transform: scale(1.1);
+}
+
+.skill-tooltip {
+    visibility: hidden;
+    width: 120px;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px 0;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%; /* Position the tooltip above the item */
+    left: 50%;
+    margin-left: -60px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.skill-item:hover .skill-tooltip {
+    visibility: visible;
+    opacity: 1;
+}
+
+.project-cta {
+    text-align: center;
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: #007bff;
+    color: white;
+    padding: 15px 30px;
+    text-decoration: none;
+    font-size: 1.2rem;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.cta-button:hover {
+    background-color: #0056b3;
+}
+
+@media (max-width: 768px) {
+    .project-header {
+        height: 40vh;
+    }
+
+    .project-title {
+        font-size: 2.5rem;
+    }
+
+    .project-content {
+        padding: 20px 15px;
+    }
+}

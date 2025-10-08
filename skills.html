@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- SEO Meta Tags -->
+    <title>Skill Assessment | Marc Marcet Portfolio</title>
+    <link rel="shortcut icon" href="assets/img/favicon.ico" type="image/x-icon">
+    <meta name="author"      content="Marc Marcet">
+    <meta name="description" content="Skill Assessment - Explore and compare your job offer's skills with Marc Marcet's portfolio.">
+    <meta name="keywords"    content="Marc Marcet, Python Developer, Skills, Visualizer, Portfolio, Web Developer">
+
+    <!-- Open Graph Meta Tags for Social Media -->
+    <meta property="og:title"       content="Skill Assessment | Marc Marcet Portfolio">
+    <meta property="og:description" content="Explore and compare your job offer's skills with Marc Marcet's portfolio.">
+    <meta property="og:image"       content="http://marcet.cat/assets/img/social-thumbnail.png">
+    <meta property="og:url"         content="https://marcet.cat/skills.html">
+    <meta property="og:type"        content="website">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card"        content="summary_large_image">
+    <meta name="twitter:title"       content="Skill Assessment | Marc Marcet Portfolio">
+    <meta name="twitter:description" content="Explore and compare your job offer's skills with Marc Marcet's portfolio.">
+    <meta name="twitter:image"       content="http://marcet.cat/assets/img/social-thumbnail.png">
+
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/skills.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+</head>
+
+
+<body>
+    <div id="particles-js"></div>
+
+<div class="container">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+        <h1>Skill Assessment</h1>
+        <a href="index.html" class="back-btn">
+            <span class="back-arrow">&#8592;</span> Portfolio
+        </a>
+    </div>
+    <hr style="height: 1.5px; background-color: var(--accent-color-3, #a6d3f0); margin: 18px 0;">
+
+    <div class="filters">
+        <label><input type="checkbox" value="Pyt"> Python</label>
+        <label><input type="checkbox" value="Web"> Web Dev</label>
+        <label><input type="checkbox" value="PLn"> Programming Lang.</label>
+        <label><input type="checkbox" value="Lib"> Libraries</label>
+        <label><input type="checkbox" value="DBs"> Databases</label>
+        <label><input type="checkbox" value="Cld"> Cloud</label>
+        <label><input type="checkbox" value="Tls"> Tools</label>
+        <label><input type="checkbox" value="Lng"> Languages</label>
+        <label><input type="checkbox" value="Prn"> Principles</label>
+    </div>
+
+    <div class="skills-flex-row">
+        <div class="skills-input-col">
+            <textarea id="skillInput" placeholder="Type or paste the skills here, separated by commas or new lines..."></textarea>
+            <style>
+            /* Fade animation for placeholder */
+            .placeholder-fade {
+                transition: opacity 0.5s;
+                opacity: 0.3;
+            }
+            .placeholder-visible {
+                opacity: 1 !important;
+            }
+            </style>
+        </div>
+        <div class="skills-output-col">
+            <div id="skillsContainer" class="skills"></div>
+        </div>
+    </div>
+</div>
+
+<script src="assets/js/data/skills.js"></script>
+<script src="js/particles.min.js"></script>
+<script>particlesJS && particlesJS.load('particles-js', 'assets/js/particles/skills.json');</script>
+<script>
+// Typewriter effect for placeholder
+const placeholderTexts = [
+    "Type to search, or paste the skills here, separated by commas or new lines, you can hover or press on the skills to see more details ...",
+    "Try pasting directly from your skill requirements list, to assess how they match:\n\n• Fast API\n• Power BI\n• MongoDB\n• Docker\n  ...",
+    "Automatically detects the skill keyword:\n\n- Python Proficiency\n- Knowledge of SQL\n- Experience with React\n- Azure Expertise\n- Able to work with Git\n  ..."
+];
+let phIndex = 0;
+let phTypeIndex = 0;
+let phTyping = true;
+let phTypeTimer = null;
+
+function typePlaceholder() {
+    const currentText = placeholderTexts[phIndex];
+    if (phTyping) {
+        // Typing
+        phTypeIndex++;
+        skillInput.placeholder = currentText.slice(0, phTypeIndex);
+        if (phTypeIndex < currentText.length) {
+            phTypeTimer = setTimeout(typePlaceholder, 30);
+        } else {
+            phTyping = false;
+            phTypeTimer = setTimeout(typePlaceholder, 3000); // Longer pause after typing
+        }
+    } else {
+        // Erasing
+        phTypeIndex--;
+        skillInput.placeholder = currentText.slice(0, phTypeIndex);
+        if (phTypeIndex > 0) {
+            phTypeTimer = setTimeout(typePlaceholder, 15);
+        } else {
+            phTyping = true;
+            phIndex = (phIndex + 1) % placeholderTexts.length;
+            phTypeTimer = setTimeout(typePlaceholder, 900); // Longer pause before next
+        }
+    }
+}
+
+// Start typewriter effect
+typePlaceholder();
+
+// Pause on focus, resume on blur
+skillInput.addEventListener('focus', () => {
+    clearTimeout(phTypeTimer);
+});
+skillInput.addEventListener('blur', () => {
+    if (!phTypeTimer) typePlaceholder();
+});
+</script>
+<script>
+    // Levenshtein distance for typo-tolerant matching
+    function levenshtein(a, b) {
+        if (a === b) return 0;
+        if (!a.length) return b.length;
+        if (!b.length) return a.length;
+        let v0 = new Array(b.length + 1);
+        let v1 = new Array(b.length + 1);
+        for (let i = 0; i < v0.length; i++) v0[i] = i;
+        for (let i = 0; i < a.length; i++) {
+            v1[0] = i + 1;
+            for (let j = 0; j < b.length; j++) {
+                let cost = a[i] === b[j] ? 0 : 1;
+                v1[j + 1] = Math.min(v1[j] + 1, v0[j + 1] + 1, v0[j] + cost);
+            }
+            [v0, v1] = [v1, v0];
+        }
+        return v0[b.length];
+    }
+    // Use window.skills from the external file
+    window.skills.sort((a, b) => b.value - a.value);
+
+    const categoryDisplayMap = {
+        Lng: "Programming Languages",
+        Tls: "Tools",
+        Lib: "Libraries",
+        DBs: "Databases",
+        Web: "Web Dev",
+        Prn: "Principles",
+        Pyt: "Python",
+        Cld: "Cloud"
+    };
+
+    function createSkillDiv({ skill, matchSentence = null, matched = false, missing = false }) {
+        const div = document.createElement("div");
+        div.className = "skill" +
+            (matched ? " green tooltip" : missing ? " red" : " tooltip");
+
+        // Only show icon if not missing
+        if (!missing) {
+            const img = document.createElement("img");
+            img.src = skill.icon;
+            img.alt = skill.name + " icon";
+            img.width = matched ? 24 : 20;
+            img.height = matched ? 24 : 20;
+            img.style.verticalAlign = "middle";
+            img.style.marginRight = matched ? "8px" : "4px";
+            div.appendChild(img);
+        }
+
+        // Name and status
+        div.innerHTML += `${skill.name}${matched ? " ✅" : missing ? "" : ""}`;
+
+        // Tooltip (for matched and normal skills)
+        if (!missing) {
+            const tooltip = document.createElement("span");
+            tooltip.className = "tooltiptext";
+            let catTags = Array.isArray(skill.cat)
+                ? skill.cat.map(cat => `<span class='tt-cat-tag'>${categoryDisplayMap[cat] || cat}</span>`).join(' ')
+                : `<span class='tt-cat-tag'>${categoryDisplayMap[skill.cat] || skill.cat}</span>`;
+            let tooltipHtml = '';
+            tooltipHtml += `<div class='tt-section'><span class='tt-value'>${catTags}</span></div>`;
+            if (matched && matchSentence) {
+                tooltipHtml += `<div class='tt-section'><span class='tt-label'>Matched:</span><span class='tt-value'>${matchSentence}</span></div>`;
+            }
+            if (typeof skill.skill === 'number') {
+                // Color calculation (adjust as needed)
+                let perc = skill.skill;
+                const minPerc = 0;
+                const maxPerc = matched ? 10 : 100;
+                let cappedPerc = Math.min(Math.max(perc, minPerc), maxPerc);
+                let t = (cappedPerc - minPerc) / (maxPerc - minPerc);
+                let r = Math.round(255 * (1 - t) + 0 * t);
+                let g = Math.round(0 * (1 - t) + 255 * t);
+                let b = Math.round(0 * (1 - t) + 120 * t);
+                let color = `rgb(${r},${g},${b})`;
+                tooltipHtml += `<div class='tt-section'><span class='tt-label'>Proficiency:</span><span class='tt-value'><span class='tt-prof-num' style='color:${color}'>${skill.skill}</span>%</span></div>`;
+            }
+            if (skill.desc) {
+                tooltipHtml += `<div class='tt-section'><span class='tt-desc'>${skill.desc}</span></div>`;
+            }
+            tooltip.innerHTML = tooltipHtml;
+            div.appendChild(tooltip);
+        }
+
+        return div;
+    }
+
+    function renderSkills(matches = [], newSkills = [], others = []) {
+        const container = document.getElementById("skillsContainer");
+        container.innerHTML = "";
+
+        // Matched skills
+        matches.forEach(skillObj => {
+            const { skill, matchSentence } = skillObj;
+            container.appendChild(createSkillDiv({ skill, matchSentence, matched: true }));
+        });
+
+        // New (missing) skills
+        newSkills.forEach(skillName => {
+            // Try to find icon if exists in window.skills
+            const found = window.skills.find(s => s.name.toLowerCase() === skillName.toLowerCase());
+            const skill = found || { name: skillName, icon: "assets/img/skills/unknown.svg", cat: "" };
+            container.appendChild(createSkillDiv({ skill, missing: true }));
+        });
+
+        if (matches.length || newSkills.length) {
+            const hr = document.createElement("hr");
+            container.appendChild(hr);
+        }
+
+        // Other skills
+        others.forEach(skill => {
+            container.appendChild(createSkillDiv({ skill }));
+        });
+    }
+
+    function matchSkills() {
+        const input = document.getElementById("skillInput").value;
+    const selectedCategories = Array.from(document.querySelectorAll(".filters input:checked")).map(cb => cb.value);
+    // If all are unchecked, show all categories
+    const allCategories = ["Languages", "Databases", "Libraries", "Web Dev", "Python", "Tools"];
+    const filterAll = selectedCategories.length === 0;
+
+        const inputSkills = input
+            .split(/[\n,]+/)
+            .map(s => s.trim())
+            .filter(s => s);
+
+        let matches = [];
+        let newSkills = [];
+        let others = [];
+
+        // Match by words: if any word in input skill is in a skill name, it's a match
+        inputSkills.forEach(skillInput => {
+            let words = skillInput.toLowerCase().split(/\s+/).filter(w => w.length >= 1);
+            // Prioritize last word first
+            words = words.reverse();
+            let foundSkill = null;
+            let matchedWord = null;
+            for (const word of words) {
+                foundSkill = window.skills.find(s => {
+                    const skillWords = s.name.toLowerCase().split(/[^a-zA-Z0-9]+/).filter(Boolean);
+                    if (word.length <= 3) {
+                        return skillWords.includes(word);
+                    } else {
+                        return skillWords.includes(word) || skillWords.some(sw => levenshtein(word, sw) === 1);
+                    }
+                });
+                if (foundSkill) {
+                    matchedWord = word;
+                    break;
+                }
+            }
+            if (foundSkill) {
+                matches.push({ skill: foundSkill, matchWord: matchedWord, matchSentence: skillInput });
+            } else {
+                newSkills.push(skillInput);
+            }
+        });
+
+        // Filter matches by category selection
+    matches = filterAll ? matches : matches.filter(obj => {
+        const cat = obj.skill.cat;
+        if (Array.isArray(cat)) {
+            return cat.some(c => selectedCategories.includes(c));
+        } else {
+            return selectedCategories.includes(cat);
+        }
+    });
+
+        // Remove "false reds" if they exist in window.skills but category is off
+        newSkills = newSkills.filter(skill => {
+            const found = window.skills.find(s => s.name.toLowerCase() === skill.toLowerCase());
+            return !found;
+        });
+
+        // Others: in window.skills, not in matches, but category selected
+        others = window.skills.filter(s => {
+            if (matches.some(m => m.skill.name === s.name)) return false;
+            if (filterAll) return true;
+            const cat = s.cat;
+            if (Array.isArray(cat)) {
+                return cat.some(c => selectedCategories.includes(c));
+            } else {
+                return selectedCategories.includes(cat);
+            }
+        });
+
+        renderSkills(matches, newSkills, others);
+    }
+
+
+    // Only allow letters, numbers, spaces, and commas in textarea
+    let typingTimer;
+    const skillInput = document.getElementById("skillInput");
+    skillInput.addEventListener("input", (e) => {
+        const allowed = /[^a-zA-Z0-9 ,\n\+]/g;
+        if (allowed.test(skillInput.value)) {
+            skillInput.value = skillInput.value.replace(allowed, "");
+        }
+        clearTimeout(typingTimer);
+        typingTimer = setTimeout(matchSkills, 500);
+    });
+
+
+    // Add selected class to label when checkbox is checked
+    document.querySelectorAll('.filters label').forEach(label => {
+        const checkbox = label.querySelector('input[type="checkbox"]');
+        if (!checkbox) return;
+        // Set initial state
+        if (checkbox.checked) {
+            label.classList.add('selected');
+        } else {
+            label.classList.remove('selected');
+        }
+        // Listen for changes
+        checkbox.addEventListener('change', function() {
+            if (checkbox.checked) {
+                label.classList.add('selected');
+            } else {
+                label.classList.remove('selected');
+            }
+            matchSkills();
+        });
+    });
+
+    renderSkills([], [], window.skills);
+    // Uncheck all filters on load
+    document.querySelectorAll('.filters input[type="checkbox"]').forEach(cb => cb.checked = false);
+    matchSkills();
+</script>
+
+</body>
+</html>
