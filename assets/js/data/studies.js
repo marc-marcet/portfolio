@@ -27,13 +27,13 @@ window.studies = [
     imagePosition: "center",
     description: `My passion for software, games, and web development led me to pursue studies focused on 2D and 3D media disciplines such as modeling, texturing, rigging, animation, programming, and game design. Through this program, I also gained advanced proficiency in industry-leading software including Photoshop, Illustrator, Maya, Unity, and more.`
   },
-  {
-    title: "Computer Science",
-    university: "Facultat Informàtica Barcelona - UPC",
-    universityLink: "https://www.fib.upc.edu/",
-    years: "2016 to 2018",
-    image: "assets/img/studies/upc.webp",
-    imagePosition: "center",
-    description: `I developed a strong foundation in programming and engineering at this university, alongside disciplines such as circuit physics and computer engineering. During my studies, I collaborated on a project with a biology student, creating a fully functional 3D model and coding an automated system to maintain optimal air, temperature, and water conditions for growing plants in extreme environments.`
-  }
+  // {
+  //   title: "Computer Science",
+  //   university: "Facultat Informàtica Barcelona - UPC",
+  //   universityLink: "https://www.fib.upc.edu/",
+  //   years: "2016 to 2018",
+  //   image: "assets/img/studies/upc.webp",
+  //   imagePosition: "center",
+  //   description: `I developed a strong foundation in programming and engineering at this university, alongside disciplines such as circuit physics and computer engineering. During my studies, I collaborated on a project with a biology student, creating a fully functional 3D model and coding an automated system to maintain optimal air, temperature, and water conditions for growing plants in extreme environments.`
+  // }
 ];

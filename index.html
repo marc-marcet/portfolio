@@ -49,6 +49,7 @@ Add smooth-scrollbar
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/projects.css">
     <link rel="stylesheet" href="assets/css/animate.css">
+    <link rel="stylesheet" href="assets/css/project-showcase.css">
 
     <!-- Font -->
     <!-- <link rel="preconnect" href="https://fonts.googleapis.com"> -->
@@ -328,66 +329,40 @@ Add smooth-scrollbar
             </div>
         </section>
 
-
-        <div class="spacer-cta text-center">
-            <div class="container" style="max-width: 970px;">
-                <div class="row">
-
-                    <div class="showcase showcase--inverted">
-                        <div class="preview preview--awesome">
-                            <video autoplay loop muted playsinline class="preview-video" preload="none" loading="lazy">
-                                <source src="assets/vid/number_recognition.webm" type="video/webm">
-                                Your browser does not support the video tag.
-                            </video>
-                            <!-- <div class="preview__overlay">
-                                <a class="btn" href="#0">DETAILS</a>
-                            </div> -->
-                        </div>
-                        <div class="desc">
-                            <h2>Real-Time Digit Recognition with Neural Network</h2>
-                            <p>Based on a convolutional neural network model using Python and TensorFlow.</p>
-                        </div>
+        <div class="project-showcase spacer-cta text-center">
+            <div class="projects-container">
+                <div class="projects-header">
+                    <h1 id="project-title" class="project-title"></h1>
+                    <div class="projects-nav-buttons" style="display: none;">
+                        <button id="prev-btn" class="projects-nav-button">Prev</button>
+                        <button id="next-btn" class="projects-nav-button">Next</button>
                     </div>
+                </div>
 
-                    <div class="showcase showcase--inverted">
-                        <div class="preview preview--awesome">
-                            <video autoplay loop muted playsinline class="preview-video" preload="none" loading="lazy">
-                                <source src="assets/vid/python_scraper.webm" type="video/webm">
-                                Your browser does not support the video tag.
-                            </video>
-                            <!-- <div class="preview__overlay">
-                                <a class="btn" href="#0">DETAILS</a>
-                            </div> -->
-                        </div>
-                        <div class="desc">
-                            <h2>Python Automatic Data Scraping Tool</h2>
-                            <p>Uses either AI models or manual input to identify relevant data and extract it using the Scrapy library.</p>
-                        </div>
+                <div id="project-card-container" class="project-card-container">
+                    <!-- Project card will be injected here by JavaScript -->
+                </div>
+
+                <div class="dots-container">
+                    <button id="prev-btn-bottom" class="projects-nav-button-round">‹</button>
+                    <div id="dots" class="dots">
+                        <!-- Dots will be injected here by JavaScript -->
                     </div>
-
-                    <div class="showcase showcase--inverted">
-                        <div class="preview preview--awesome">
-                            <video autoplay loop muted playsinline class="preview-video" preload="none" loading="lazy">
-                                <source src="assets/vid/brick_99.webm" type="video/webm">
-                                Your browser does not support the video tag.
-                            </video>
-                            <!-- <div class="preview__overlay">
-                                <a class="btn" href="#0">DETAILS</a>
-                            </div> -->
-                        </div>
-                        <div class="desc">
-                            <h2>Brick 99</h2>
-                            <p>An arcade brick breaker game developed in Unity for mobile.</p>
-                            <p><a href="#0">Store link coming soon</a></p>
-                        </div>
-                    </div>
-
+                    <button id="next-btn-bottom" class="projects-nav-button-round">›</button>
                 </div>
             </div>
         </div>
 
+        <!-- <div class="spacer-cta text-center">
+            <div class="container" style="max-width: 970px;">
+                <div class="row">
+
+                </div>
+            </div>
+        </div> -->
+
         <section class="text-center section-padding contact-wrap" id="contact">
-            <a href="index.html#top" class="up-btn"><i class="fa fa-chevron-up"></i></a>
+            <!-- <a href="index.html#top" class="up-btn"><i class="fa fa-chevron-up"></i></a> -->
             <div class="container">
                 <div class="row wp6">
                     <div class="col-md-12">
@@ -415,17 +390,16 @@ Add smooth-scrollbar
                     </div>
                 </div>
 
-                <!-- <div class="row">
+                <div class="row">
                     <div class="col-md-12">
                         <ul class="social-buttons">
-                            <li><a href="index.html#" class="social-btn"><i class="fa fa-dribbble"></i></a></li>
-                            <li><a href="index.html#" class="social-btn"><i class="fa fa-twitter"></i></a></li>
-                            <li><a href="index.html#" class="social-btn"><i class="fa fa-facebook"></i></a></li>
-                            <li><a href="index.html#" class="social-btn"><i class="fa fa-deviantart"></i></a></li>
-                            <li><a href="index.html#" class="social-btn"><i class="fa fa-youtube"></i></a></li>
+                            <li><a class="social-btn" target="_blank" rel="noopener" href="https://www.linkedin.com/in/marc-marcet/"> <i class="fa fa-linkedin"></i></a></li>
+                            <li><a class="social-btn" target="_blank" rel="noopener" href="mailto:marc@marcet.cat">                   <i class="fa fa-envelope"></i></a></li>
+                            <li><a class="social-btn" target="_blank" rel="noopener" href="https://github.com/marc-marcet">           <i class="fa fa-github"></i></a></li>
+                            <li><a class="social-btn" target="_blank" rel="noopener" href="assets/files/CV-MarcMarcet.pdf" download>  <i class="fa fa-file"></i></a></li>
                         </ul>
                     </div>
-                </div> -->
+                </div>
 
             </div>
         </section>
@@ -448,6 +422,7 @@ Add smooth-scrollbar
         <script type="text/javascript" src="assets/js/libs/jquery.simple-text-rotator.js"></script>
         <script type="text/javascript" src="assets/js/libs/particles.min.js"></script>
         <script type="text/javascript" src="assets/js/main.js"></script>
+        <script type="text/javascript" src="assets/js/project-showcase.js"></script>
 
         <script>
             var checkbox = document.querySelector('input[name=theme]');
