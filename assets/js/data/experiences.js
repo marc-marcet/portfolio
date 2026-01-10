@@ -13,7 +13,7 @@ window.experiences = [
             "assets/img/skills/azure.svg",
             "assets/img/skills/python.svg"
         ],
-        description: `I design and maintain <strong>Python</strong>-based <strong>Azure functions</strong>, powering <strong>AI chatbots</strong> integrated with <strong>Copilot Studio, Power Automate, OpenAI models on Azure AI Foundry, and Azure Search</strong>. I also built a Python <strong>Flask web application</strong> from the ground up to serve a custom AI chatbot, handling both the backend logic and integration with LLMs. I add value through Python and <strong>Azure CLI</strong> automation scripts and visualization tools that greatly improve the speed and efficiency of internal processes. I visualize the data using <strong>Power BI</strong> and document all the changes cleanly.`
+        description: `I design and maintain Python-based Azure functions, powering AI chatbots integrated with Copilot Studio, Power Automate, OpenAI models on Azure AI Foundry, and Azure Search. I also built a Python Flask web application from the ground up to serve a custom AI chatbot, handling both the backend logic and integration with LLMs. I add value through Python and Azure CLI automation scripts and visualization tools that greatly improve the speed and efficiency of internal processes. I visualize the data using Power BI and document all the changes cleanly.`
     },
     {
         title: "Python Developer",
@@ -22,11 +22,13 @@ window.experiences = [
         years: "2022 to 2024",
         location: "Barcelona, Catalonia, Spain · Remote",
         icons: [
+            "assets/img/skills/flask.svg",
+            "assets/img/skills/fastapi.svg",
             "assets/img/skills/wordpress.svg",
             "assets/img/skills/googleanalytics.svg",
             "assets/img/skills/python.svg"
         ],
-        description: `I worked on backend development for an education institution's WordPress site, focusing on SEO analysis and automating social media tasks with Python scripts. I developed tools to automate SEO content management, process media and analyse performance metrics. I also integrated an AI-Agent solution to enhance task automation.`
+        description: `Built AI-driven solutions using Flask and FastAPI, including email classification using locally hosted LLMs, social network messaging assistants, and automated AI document processing with REST APIs, with an OAuth 2.0 authentication. I also handled SEO and content management for the education institution’s WordPress platform.`
     },
     {
         title: "Backend Developer",

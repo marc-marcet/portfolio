@@ -1,5 +1,12 @@
 const sampleProjects = [
     {
+        id: 'project-0',
+        title: 'AI-Powered Email Classification',
+        description: 'I decided to implement a self-hosted version of the same AI-powered system I made in ACTE, for my emails, using an also locally hosted language model via LM Studio API. Built a full-stack dashboard with IMAP-based email ingestion to work with my custom email address, the dashboard also shows the structured data extracted from the unstructured email content.',
+        imageUrl: 'assets/img/projects/email-classification.png',
+        skills: ['Python', 'FastAPI', 'AI']
+    },
+    {
         id: 'project-1',
         title: 'Real-Time Digit Recognition with Neural Network',
         description: 'Based on a convolutional neural network model using Python and TensorFlow.',
@@ -9,6 +16,13 @@ const sampleProjects = [
     },
     {
         id: 'project-2',
+        title: 'AI-Powered Document Processing & Automation System',
+        description: "Built an automated platform for processing companies' delivery notes, supporting multi-tenant user management and secure authentication. Implemented OAuth 2.0 with Google and Microsoft providers, a Flask-based REST API with a heavy focus on security, and WhatsApp webhook integration for real-time document submission and status notifications.",
+        imageUrl: 'assets/img/projects/albaranes.png',
+        skills: ['Python', 'Flask', 'AI', 'OAuth 2.0', 'API']
+    },
+    {
+        id: 'project-2.5',
         title: 'Python Automatic Data Scraping Tool',
         description: 'Uses either AI models or manual input to identify relevant data and extract it using the Scrapy library.',
         videoUrl: 'assets/vid/python_scraper.webm',
@@ -59,7 +73,9 @@ document.addEventListener("DOMContentLoaded", () => {
         projectTitleEl.textContent = project.title;
 
         let mediaHtml;
-        if (project.videoUrl) {
+        if (project.imageUrl) {
+            mediaHtml = `<img src="${project.imageUrl}" alt="${project.title}" />`;
+        } else if (project.videoUrl) {
             if (project.videoType === 'iframe') {
                 mediaHtml = `<iframe src="${project.videoUrl}" title="${project.title}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>`;
             } else {
@@ -71,7 +87,7 @@ document.addEventListener("DOMContentLoaded", () => {
           `;
             }
         } else {
-            mediaHtml = `<img src="${project.imageDark}" alt="${project.title}" />`;
+            mediaHtml = `<div class="no-media">No media available</div>`;
         }
 
         const skillsHtml = project.skills.length
