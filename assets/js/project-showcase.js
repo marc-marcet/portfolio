@@ -23,11 +23,26 @@ const sampleProjects = [
     },
     {
         id: 'project-2.5',
+        title: 'Data Analisys',
+        description: 'Experience with creating dashboards and graphs that present the data cleanly, and allows to filter it and update in real time. useful for insights and decision taking based on data.',
+        imageUrl: 'assets/img/projects/dashboard.png',
+        skills: ['Python', 'FastAPI', 'Data Analisys']
+    },
+    {
+        id: 'project-3.5',
         title: 'Python Automatic Data Scraping Tool',
         description: 'Uses either AI models or manual input to identify relevant data and extract it using the Scrapy library.',
         videoUrl: 'assets/vid/python_scraper.webm',
         videoType: 'video/webm',
         skills: ['Python', 'Scrapy', 'AI', 'Data Extraction']
+    },
+    {
+        id: 'project-4',
+        title: 'Tower Defense',
+        description: 'A tower defense game built in Unity that saves player progress and stats on the cloud. Features dynamic enemy waves and infinite scalable difficulty.',
+        videoUrl: 'assets/vid/tower_defense.webm',
+        videoType: 'video/webm',
+        skills: ['Unity', 'C#', 'Cloud Save', 'Game Design', 'Enemy Waves', 'Scaling']
     },
     {
         id: 'project-3',
@@ -44,14 +59,6 @@ const sampleProjects = [
         videoUrl: 'assets/vid/rune_emblem.webm',
         videoType: 'video/webm',
         skills: ['Unity', 'C#', 'Cloud Save', 'Game Development']
-    },
-    {
-        id: 'project-4',
-        title: 'Tower Defense',
-        description: 'A tower defense game built in Unity that saves player progress and stats on the cloud. Features dynamic enemy waves and infinite scalable difficulty.',
-        videoUrl: 'assets/vid/tower_defense.webm',
-        videoType: 'video/webm',
-        skills: ['Unity', 'C#', 'Cloud Save', 'Game Design', 'Enemy Waves', 'Scaling']
     }
 ];
 
