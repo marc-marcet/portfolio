@@ -1,9 +1,24 @@
 // data/experiences.js
 window.experiences = [
+    // {
+    //     title: "Python Developer",
+    //     company: "AXA",
+    //     link: "https://www.axa.es/",
+    //     years: "2026 to Present",
+    //     location: "Barcelona, Catalonia, Spain · Remote",
+    //     icons: [
+    //         "assets/img/skills/flask.svg",
+    //         "assets/img/skills/pautomate.svg",
+    //         "assets/img/skills/powerbi.svg",
+    //         "assets/img/skills/azure.svg",
+    //         "assets/img/skills/python.svg"
+    //     ],
+    //     description: `I design and maintain Python-based Azure functions, powering AI chatbots integrated with Copilot Studio, Power Automate, OpenAI models on Azure AI Foundry, and Azure Search. I also built a Python Flask web application from the ground up to serve a custom AI chatbot, handling both the backend logic and integration with LLMs. I add value through Python and Azure CLI automation scripts and visualization tools that greatly improve the speed and efficiency of internal processes. I visualize the data using Power BI and document all the changes cleanly.`
+    // },
     {
         title: "Python Developer",
-        company: "Inkoova Code",
-        link: "https://inkoova.com",
+        company: "Occident",
+        link: "https://www.occident.com/",
         years: "2024 to Present",
         location: "Barcelona, Catalonia, Spain · Remote",
         icons: [

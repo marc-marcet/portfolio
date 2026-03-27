@@ -249,7 +249,7 @@ skillInput.addEventListener('blur', () => {
         const input = document.getElementById("skillInput").value;
     const selectedCategories = Array.from(document.querySelectorAll(".filters input:checked")).map(cb => cb.value);
     // If all are unchecked, show all categories
-    const allCategories = ["Languages", "Databases", "Libraries", "Web Dev", "Python", "Tools"];
+    const allCategories = ["Programming Languages", "Languages", "Databases", "Libraries", "Web Dev", "Python", "Tools"];
     const filterAll = selectedCategories.length === 0;
 
         const inputSkills = input
