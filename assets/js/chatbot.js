@@ -1,0 +1,265 @@
+/* ===========================================================================
+   Portfolio chatbot widget
+   - Floating button toggles a chat panel
+   - Text input -> POST /portfolio/chat
+   - Mic button  -> records audio with MediaRecorder -> POST /portfolio/transcribe
+                    -> then sends the transcribed text to /portfolio/chat
+   =========================================================================== */
+
+(function () {
+    "use strict";
+
+    // ---- CONFIG ----------------------------------------------------------
+    // TODO: set these to your deployed Render URL and (if you set it) the
+    // PORTFOLIO_API_KEY you configured in Render's env vars.
+    const API_BASE = "https://social-chat-cazg.onrender.com";
+    const API_KEY  = "ZPqb9y0nj9dur52U4DZT5YEf9bZXfxRM";
+
+    const HEADERS = API_KEY
+        ? { "Authorization": "Bearer " + API_KEY }
+        : {};
+
+    // ---------------------------------------------------------------------
+    // Build the widget DOM once on DOMContentLoaded
+    // ---------------------------------------------------------------------
+    function buildWidget() {
+        // Toggle button (floating)
+        const toggle = document.createElement("button");
+        toggle.id = "chatbot-toggle";
+        toggle.setAttribute("aria-label", "Open chat");
+        toggle.innerHTML = `
+            <svg class="chat-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 5.94 2 10.8c0 2.5 1.3 4.74 3.36 6.27V22l3.1-1.7c1.06.3 2.18.46 3.34.46 5.52 0 10-3.94 10-8.8S17.52 2 12 2zm1 11.9l-2.5-2.66L5.5 14.4l5.5-5.84 2.5 2.66 5.5-2.16L13.5 14.9z"/></svg>
+            <svg class="close-icon" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        `;
+        document.body.appendChild(toggle);
+
+        // Chat panel
+        const panel = document.createElement("div");
+        panel.id = "chatbot-panel";
+        panel.setAttribute("role", "dialog");
+        panel.setAttribute("aria-label", "Chat with Marc's assistant");
+        panel.innerHTML = `
+            <div id="chatbot-header">
+                <div class="bot-info">
+                    <div class="bot-avatar">M</div>
+                    <div>
+                        <div class="bot-name">Marc's Assistant</div>
+                        <div class="bot-status">Ask me anything</div>
+                    </div>
+                </div>
+                <button class="header-close" aria-label="Close chat">
+                    <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                </button>
+            </div>
+            <div id="chatbot-messages"></div>
+            <div id="chatbot-input">
+                <button id="chatbot-mic" aria-label="Record voice" title="Record voice">
+                    <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5-3c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+                </button>
+                <input id="chatbot-text" type="text" placeholder="Type your message..." autocomplete="off" />
+                <button id="chatbot-send" aria-label="Send">
+                    <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                </button>
+            </div>
+        `;
+        document.body.appendChild(panel);
+
+        // ---- Wire up events ------------------------------------------------
+        const messagesEl = panel.querySelector("#chatbot-messages");
+        const textEl     = panel.querySelector("#chatbot-text");
+        const sendBtn    = panel.querySelector("#chatbot-send");
+        const micBtn     = panel.querySelector("#chatbot-mic");
+        const closeBtn   = panel.querySelector(".header-close");
+
+        toggle.addEventListener("click", () => {
+            const open = panel.classList.toggle("is-open");
+            toggle.classList.toggle("is-open", open);
+            if (open) setTimeout(() => textEl.focus(), 250);
+        });
+        closeBtn.addEventListener("click", () => {
+            panel.classList.remove("is-open");
+            toggle.classList.remove("is-open");
+        });
+
+        sendBtn.addEventListener("click", sendText);
+        textEl.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                sendText();
+            }
+        });
+
+        micBtn.addEventListener("click", toggleRecording);
+
+        // Greeting message
+        addBotMessage("Hi! I'm Marc's assistant. Ask me about his skills, projects or experience. You can also tap the mic and speak.");
+
+        // ---- State ---------------------------------------------------------
+        let isBusy = false;
+        let mediaRecorder = null;
+        let recordedChunks = [];
+        let recordingStream = null;
+
+        // ---- Helpers -------------------------------------------------------
+        function setBusy(busy) {
+            isBusy = busy;
+            sendBtn.disabled = busy;
+            micBtn.disabled = busy;
+            textEl.disabled = busy;
+        }
+
+        function addUserMessage(text) {
+            const el = document.createElement("div");
+            el.className = "chat-msg user";
+            el.textContent = text;
+            messagesEl.appendChild(el);
+            scrollDown();
+        }
+
+        function addBotMessage(text) {
+            const el = document.createElement("div");
+            el.className = "chat-msg bot";
+            el.textContent = text;
+            messagesEl.appendChild(el);
+            scrollDown();
+        }
+
+        function addErrorMessage(text) {
+            const el = document.createElement("div");
+            el.className = "chat-msg error";
+            el.textContent = text;
+            messagesEl.appendChild(el);
+            scrollDown();
+        }
+
+        function showTyping() {
+            const el = document.createElement("div");
+            el.className = "chat-typing";
+            el.id = "chatbot-typing";
+            el.innerHTML = "<span></span><span></span><span></span>";
+            messagesEl.appendChild(el);
+            scrollDown();
+        }
+
+        function hideTyping() {
+            const el = document.getElementById("chatbot-typing");
+            if (el) el.remove();
+        }
+
+        function scrollDown() {
+            messagesEl.scrollTop = messagesEl.scrollHeight;
+        }
+
+        // ---- Send text to /portfolio/chat ----------------------------------
+        async function sendText(text) {
+            if (typeof text !== "string") text = textEl.value.trim();
+            if (!text || isBusy) return;
+            addUserMessage(text);
+            textEl.value = "";
+            await callChat(text);
+        }
+
+        async function callChat(query) {
+            setBusy(true);
+            showTyping();
+            try {
+                const res = await fetch(API_BASE + "/portfolio/chat", {
+                    method: "POST",
+                    headers: Object.assign({ "Content-Type": "application/json" }, HEADERS),
+                    body: JSON.stringify({ query: query })
+                });
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                const data = await res.json();
+                hideTyping();
+                addBotMessage(data.reply || "(no reply)");
+            } catch (err) {
+                hideTyping();
+                addErrorMessage("Sorry, I couldn't reach the assistant. Please try again later.");
+                console.error("chatbot error:", err);
+            } finally {
+                setBusy(false);
+            }
+        }
+
+        // ---- Voice recording via MediaRecorder -----------------------------
+        async function toggleRecording() {
+            if (isBusy) return;
+            if (mediaRecorder && mediaRecorder.state === "recording") {
+                mediaRecorder.stop();
+                return;
+            }
+            try {
+                recordingStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            } catch (err) {
+                addErrorMessage("Microphone access denied or unavailable.");
+                console.error("mic error:", err);
+                return;
+            }
+
+            recordedChunks = [];
+            // webm/opus is what most browsers produce and Whisper accepts it.
+            const mime = MediaRecorder.isTypeSupported("audio/webm")
+                ? "audio/webm"
+                : "";
+            mediaRecorder = new MediaRecorder(recordingStream, mime ? { mimeType: mime } : undefined);
+
+            mediaRecorder.ondataavailable = (e) => {
+                if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+            };
+
+            mediaRecorder.onstop = async () => {
+                // Release the mic immediately
+                recordingStream.getTracks().forEach(t => t.stop());
+                micBtn.classList.remove("is-recording");
+                micBtn.title = "Record voice";
+
+                if (recordedChunks.length === 0) return;
+                const blob = new Blob(recordedChunks, { type: mime || "audio/webm" });
+                await transcribeAndSend(blob);
+            };
+
+            mediaRecorder.start();
+            micBtn.classList.add("is-recording");
+            micBtn.title = "Stop recording";
+        }
+
+        async function transcribeAndSend(blob) {
+            setBusy(true);
+            showTyping();
+            try {
+                const form = new FormData();
+                form.append("file", blob, "audio.webm");
+
+                const res = await fetch(API_BASE + "/portfolio/transcribe", {
+                    method: "POST",
+                    headers: HEADERS, // NOTE: do NOT set Content-Type — browser sets the boundary
+                    body: form
+                });
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                const data = await res.json();
+                hideTyping();
+
+                const text = (data.text || "").trim();
+                if (!text) {
+                    addErrorMessage("I couldn't hear that — try again?");
+                    setBusy(false);
+                    return;
+                }
+                // Show what was understood, then send it to the chat endpoint
+                addUserMessage(text);
+                await callChat(text);
+            } catch (err) {
+                hideTyping();
+                addErrorMessage("Transcription failed. Please try again.");
+                console.error("transcribe error:", err);
+                setBusy(false);
+            }
+        }
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", buildWidget);
+    } else {
+        buildWidget();
+    }
+})();
