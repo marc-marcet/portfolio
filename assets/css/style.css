@@ -1054,6 +1054,17 @@ up-btn:focus {
     pointer-events: none;
 }
 
+/*
+   Pointer-events strategy:
+   #particles-js needs the mouse to reach it so particles react to movement.
+   Because it sits at z-index:-2 (behind everything), the only way to let
+   mouse events "fall through" the layers above it is to disable
+   pointer-events on the body and its descendants, then re-enable it
+   explicitly on the interactive elements we want clickable/selectable.
+
+   If you add a new interactive element and it doesn't respond to clicks,
+   add its selector to the re-enable list below.
+*/
 #top,
 #home,
 #background_waves,
@@ -1062,14 +1073,26 @@ up-btn:focus {
     pointer-events: none;
 }
 
+/* Re-enable pointer events on everything visitors should interact with. */
 a,
 button,
-p {
+input,
+textarea,
+select,
+label,
+p,
+h1, h2, h3, h4, h5, h6,
+span,
+li,
+img,
+summary,
+[role="button"],
+[role="dialog"],
+[role="dialog"] * {
     pointer-events: all;
 }
 
 label {
-    pointer-events: all;
     z-index: 9999;
 }
 
@@ -1130,7 +1153,6 @@ label {
     justify-content: center;
     height: 100%;
     padding-bottom: 100px;
-    pointer-events: none
 }
 
 .hero div {

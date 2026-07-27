@@ -41,7 +41,7 @@
         panel.innerHTML = `
             <div id="chatbot-header">
                 <div class="bot-info">
-                    <div class="bot-avatar">M</div>
+                    <div class="bot-avatar"><img src="assets/img/profile-pic-old.jpeg" alt="Marc Marcet" /></div>
                     <div>
                         <div class="bot-name">Marc's Assistant</div>
                         <div class="bot-status">Ask me anything</div>
@@ -56,7 +56,7 @@
                 <button id="chatbot-mic" aria-label="Record voice" title="Record voice">
                     <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5-3c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
                 </button>
-                <input id="chatbot-text" type="text" placeholder="Type your message..." autocomplete="off" />
+                <textarea id="chatbot-text" rows="1" placeholder="Type your message..." autocomplete="off"></textarea>
                 <button id="chatbot-send" aria-label="Send">
                     <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
                 </button>
@@ -71,6 +71,21 @@
         const micBtn     = panel.querySelector("#chatbot-mic");
         const closeBtn   = panel.querySelector(".header-close");
 
+        // ---- State (declared up front so event handlers can reference them) -
+        let isBusy = false;
+        let mediaRecorder = null;
+        let recordedChunks = [];
+        let recordingStream = null;
+
+        // Conversation history sent with every request so the backend can
+        // keep context across turns. Each entry is { role, content } where
+        // role is "user" or "assistant". Resets on every page load.
+        const history = [];
+
+        // Max number of prior turns sent to the backend for context.
+        // Each turn = 1 user + 1 assistant message, so 6 turns = 12 messages.
+        const MAX_HISTORY_MESSAGES = 12;
+
         toggle.addEventListener("click", () => {
             const open = panel.classList.toggle("is-open");
             toggle.classList.toggle("is-open", open);
@@ -82,6 +97,18 @@
         });
 
         sendBtn.addEventListener("click", sendText);
+
+        // Auto-grow the textarea up to a max height, then scroll.
+        // Enter sends; Shift+Enter inserts a newline.
+        const MAX_INPUT_HEIGHT = 110; // ~5 lines at 13.5px font
+        function autoGrow() {
+            textEl.style.height = "auto";
+            const h = Math.min(textEl.scrollHeight, MAX_INPUT_HEIGHT);
+            textEl.style.height = h + "px";
+            // Only show the scrollbar once content actually overflows.
+            textEl.classList.toggle("is-scrollable", textEl.scrollHeight > MAX_INPUT_HEIGHT);
+        }
+        textEl.addEventListener("input", autoGrow);
         textEl.addEventListener("keydown", (e) => {
             if (e.key === "Enter" && !e.shiftKey) {
                 e.preventDefault();
@@ -93,12 +120,6 @@
 
         // Greeting message
         addBotMessage("Hi! I'm Marc's assistant. Ask me about his skills, projects or experience. You can also tap the mic and speak.");
-
-        // ---- State ---------------------------------------------------------
-        let isBusy = false;
-        let mediaRecorder = null;
-        let recordedChunks = [];
-        let recordingStream = null;
 
         // ---- Helpers -------------------------------------------------------
         function setBusy(busy) {
@@ -113,6 +134,7 @@
             el.className = "chat-msg user";
             el.textContent = text;
             messagesEl.appendChild(el);
+            history.push({ role: "user", content: text });
             scrollDown();
         }
 
@@ -121,6 +143,7 @@
             el.className = "chat-msg bot";
             el.textContent = text;
             messagesEl.appendChild(el);
+            history.push({ role: "assistant", content: text });
             scrollDown();
         }
 
@@ -156,6 +179,8 @@
             if (!text || isBusy) return;
             addUserMessage(text);
             textEl.value = "";
+            textEl.style.height = "auto"; // collapse textarea back to one line
+            textEl.classList.remove("is-scrollable");
             await callChat(text);
         }
 
@@ -163,17 +188,25 @@
             setBusy(true);
             showTyping();
             try {
+                // Send only the most recent messages to keep the payload small.
+                const trimmedHistory = history.slice(-MAX_HISTORY_MESSAGES);
                 const res = await fetch(API_BASE + "/portfolio/chat", {
                     method: "POST",
                     headers: Object.assign({ "Content-Type": "application/json" }, HEADERS),
-                    body: JSON.stringify({ query: query })
+                    body: JSON.stringify({ query: query, history: trimmedHistory })
                 });
                 if (!res.ok) throw new Error("HTTP " + res.status);
                 const data = await res.json();
                 hideTyping();
-                addBotMessage(data.reply || "(no reply)");
+                const reply = data.reply || "(no reply)";
+                addBotMessage(reply);
             } catch (err) {
                 hideTyping();
+                // Remove the user turn that failed so history stays consistent
+                // with what the backend actually saw.
+                if (history.length && history[history.length - 1].role === "user") {
+                    history.pop();
+                }
                 addErrorMessage("Sorry, I couldn't reach the assistant. Please try again later.");
                 console.error("chatbot error:", err);
             } finally {
@@ -245,9 +278,12 @@
                     setBusy(false);
                     return;
                 }
+                // Whisper often mishears "Marc" as "Mark" — fix it (case-insensitive)
+                // so the assistant gets the correct name.
+                const fixed = text.replace(/\bmark\b/gi, "Marc");
                 // Show what was understood, then send it to the chat endpoint
-                addUserMessage(text);
-                await callChat(text);
+                addUserMessage(fixed);
+                await callChat(fixed);
             } catch (err) {
                 hideTyping();
                 addErrorMessage("Transcription failed. Please try again.");
