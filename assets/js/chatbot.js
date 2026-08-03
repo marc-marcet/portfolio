@@ -19,6 +19,102 @@
         ? { "Authorization": "Bearer " + API_KEY }
         : {};
 
+    // ---- PREMADE ANSWERS ------------------------------------------------
+    // Map of normalized question text -> canned answer (markdown allowed).
+    // When a user's message (or a quick-question click) matches one of these
+    // keys, the answer is shown instantly WITHOUT calling the AI backend,
+    // saving tokens. Keep keys lowercase and punctuation-free for matching.
+    const PREMADE_ANSWERS = {
+        "tell me about marcs projects":
+            "Marc has built a wide range of projects. Here are a few highlights:\n\n" +
+            "1. **This chatbot** — a voice-enabled assistant wired to a Python/Flask backend with Whisper transcription, all running locally on his own server, setup with Github Actions to make deployments swift and easy.\n" +
+            "2. **Portfolio site** — the responsive, animated site you're looking at right now, built entirely manually back when AI coding wasn't still a thing.\n" +
+            "You can also browse the *Projects* section below for the full details. Want me to go deeper on any of these?",
+        "does marc have experience with cloud microservices":
+            "Yes! Marc has hands-on experience with cloud microservices, including:\n\n" +
+            "- **Azure** (Functions, AI Foundry, AI Search, Vector Databases, etc.)\n" +
+            "- **Docker** containerization and orchestration\n" +
+            "- **REST & gRPC** service design\n" +
+            "- **CI/CD** pipelines for Azure, Github Actions, etc.\n\n" +
+            "Ask me about a specific cloud topic if you'd like more detail."
+    };
+
+    /**
+     * Normalize a question string for premade-answer matching:
+     * lowercase, trim, collapse whitespace, strip trailing punctuation.
+     */
+    function normalizeQuestion(q) {
+        return String(q || "")
+            .toLowerCase()
+            .trim()
+            .replace(/['']/g, "")
+            .replace(/\s+/g, " ")
+            .replace(/[?.!]+$/g, "");
+    }
+
+    /**
+     * Convert a small subset of Markdown to safe HTML.
+     * Supports: **bold**, *italic*, `inline code`, numbered lists,
+     * bullet lists, paragraphs and line breaks. HTML is escaped first
+     * so user/AI content can't inject markup.
+     */
+    function renderMarkdown(md) {
+        if (!md) return "";
+        // 1. Escape HTML to prevent injection.
+        let html = md
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+
+        // 2. Split into lines so we can group list items.
+        const lines = html.split(/\r?\n/);
+        const out = [];
+        let inOl = false, inUl = false;
+
+        function closeLists() {
+            if (inOl) { out.push("</ol>"); inOl = false; }
+            if (inUl) { out.push("</ul>"); inUl = false; }
+        }
+
+        for (let i = 0; i < lines.length; i++) {
+            const line = lines[i];
+            const olMatch = line.match(/^\s*(\d+)\.\s+(.*)$/);
+            const ulMatch = line.match(/^\s*[-*]\s+(.*)$/);
+
+            if (olMatch) {
+                if (inUl) { out.push("</ul>"); inUl = false; }
+                if (!inOl) { out.push("<ol>"); inOl = true; }
+                out.push("<li>" + inlineMd(olMatch[2]) + "</li>");
+            } else if (ulMatch) {
+                if (inOl) { out.push("</ol>"); inOl = false; }
+                if (!inUl) { out.push("<ul>"); inUl = true; }
+                out.push("<li>" + inlineMd(ulMatch[1]) + "</li>");
+            } else if (line.trim() === "") {
+                closeLists();
+                out.push(""); // paragraph break marker
+            } else {
+                closeLists();
+                out.push("<p>" + inlineMd(line) + "</p>");
+            }
+        }
+        closeLists();
+
+        // 3. Join paragraphs. Adjacent <p> blocks become separate paragraphs;
+        //    single newlines inside a paragraph become <br>.
+        return out
+            .join("\n")
+            .replace(/<\/p>\n<p>/g, "</p><p>")
+            .replace(/\n/g, "<br>");
+    }
+
+    /** Inline markdown: bold, italic, inline code. */
+    function inlineMd(text) {
+        return text
+            .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+            .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+            .replace(/`([^`]+)`/g, "<code>$1</code>");
+    }
+
     // ---------------------------------------------------------------------
     // Build the widget DOM once on DOMContentLoaded
     // ---------------------------------------------------------------------
@@ -132,7 +228,7 @@
         micBtn.addEventListener("click", toggleRecording);
 
         // Greeting message
-        addBotMessage("Hi! I'm Marc's assistant. Ask me about his skills, projects or experience. You can also tap the mic and speak.");
+        addBotMessage("Hi! I'm Marc's assistant. This is a chatbot Marc built as an example of his skills. Ask me about his experience, projects or skills. You can also tap the mic and speak.");
 
         // ---- Helpers -------------------------------------------------------
         function setBusy(busy) {
@@ -154,7 +250,7 @@
         function addBotMessage(text) {
             const el = document.createElement("div");
             el.className = "chat-msg bot";
-            el.textContent = text;
+            el.innerHTML = renderMarkdown(text);
             messagesEl.appendChild(el);
             history.push({ role: "assistant", content: text });
             scrollDown();
@@ -197,6 +293,19 @@
             // Hide the quick-question suggestions once the conversation starts.
             const quickRow = panel.querySelector("#chatbot-quick-questions");
             if (quickRow) quickRow.classList.add("is-hidden");
+
+            // ---- Premade answer short-circuit (saves AI tokens) -----------
+            const canned = PREMADE_ANSWERS[normalizeQuestion(text)];
+            if (canned) {
+                // Small artificial delay so the reply feels natural.
+                showTyping();
+                setTimeout(() => {
+                    hideTyping();
+                    addBotMessage(canned);
+                }, 350);
+                return;
+            }
+
             await callChat(text);
         }
 

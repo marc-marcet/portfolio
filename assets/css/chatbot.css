@@ -203,6 +203,27 @@
     border-bottom-left-radius: 4px;
 }
 
+/* Markdown rendered inside bot messages */
+.chat-msg.bot p { margin: 0 0 6px; }
+.chat-msg.bot p:last-child { margin-bottom: 0; }
+.chat-msg.bot strong { font-weight: 700; }
+.chat-msg.bot em { font-style: italic; }
+.chat-msg.bot code {
+    font-family: "Consolas", "Monaco", monospace;
+    font-size: 12px;
+    background: rgba(0, 0, 0, 0.08);
+    padding: 1px 4px;
+    border-radius: 3px;
+}
+.chat-msg.bot ol,
+.chat-msg.bot ul {
+    margin: 4px 0 6px;
+    padding-left: 20px;
+}
+.chat-msg.bot ol li,
+.chat-msg.bot ul li { margin: 2px 0; }
+.chat-msg.bot br + br { display: block; margin-top: 4px; }
+
 .chat-msg.user {
     align-self: flex-end;
     background: var(--main-color-light);
