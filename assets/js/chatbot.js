@@ -52,6 +52,10 @@
                 </button>
             </div>
             <div id="chatbot-messages"></div>
+            <div id="chatbot-quick-questions">
+                <button class="quick-q" data-q="Tell me about Marc's projects">Marc's projects</button>
+                <button class="quick-q" data-q="Does Marc have experience with Cloud microservices?">Cloud experience?</button>
+            </div>
             <div id="chatbot-input">
                 <button id="chatbot-mic" aria-label="Record voice" title="Record voice">
                     <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5-3c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
@@ -97,6 +101,15 @@
         });
 
         sendBtn.addEventListener("click", sendText);
+
+        // Quick question buttons — clicking sends the preset question and
+        // hides the suggestion row so it doesn't clutter the conversation.
+        const quickRow = panel.querySelector("#chatbot-quick-questions");
+        quickRow.addEventListener("click", (e) => {
+            const btn = e.target.closest(".quick-q");
+            if (!btn || isBusy) return;
+            sendText(btn.dataset.q);
+        });
 
         // Auto-grow the textarea up to a max height, then scroll.
         // Enter sends; Shift+Enter inserts a newline.
@@ -181,6 +194,9 @@
             textEl.value = "";
             textEl.style.height = "auto"; // collapse textarea back to one line
             textEl.classList.remove("is-scrollable");
+            // Hide the quick-question suggestions once the conversation starts.
+            const quickRow = panel.querySelector("#chatbot-quick-questions");
+            if (quickRow) quickRow.classList.add("is-hidden");
             await callChat(text);
         }
 

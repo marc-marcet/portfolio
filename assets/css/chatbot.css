@@ -149,6 +149,38 @@
     border-radius: 3px;
 }
 
+/* Quick question suggestion chips (shown above the input until the
+   visitor sends their first message). */
+#chatbot-quick-questions {
+    flex-shrink: 0;
+    display: flex;
+    gap: 8px;
+    padding: 0 12px 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+#chatbot-quick-questions::-webkit-scrollbar { display: none; }
+#chatbot-quick-questions.is-hidden { display: none; }
+
+.quick-q {
+    flex-shrink: 0;
+    border: 1px solid var(--main-color-light);
+    background: transparent;
+    color: var(--main-color-light);
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s, color 0.2s;
+}
+.quick-q:hover {
+    background: var(--main-color-light);
+    color: #fff;
+}
+.quick-q:active { transform: scale(0.96); }
+
 .chat-msg {
     max-width: 80%;
     padding: 10px 14px;
@@ -292,16 +324,20 @@
 }
 
 
-/* Small screens: panel goes nearly full-width */
+/* Small screens: panel goes nearly full-width.
+   On notched/Dynamic-Island phones, env(safe-area-inset-*) keeps the panel
+   clear of the status bar / home indicator. Requires viewport-fit=cover. */
 @media screen and (max-width: 480px) {
     #chatbot-panel {
         right: 8px;
-        bottom: 88px;
-        width: calc(100vw - 16px);
-        height: calc(100vh - 110px);
+        left: 8px;
+        bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+        top: calc(env(safe-area-inset-top, 0px) + 8px);
+        width: auto;
+        height: auto;
     }
     #chatbot-toggle {
-        bottom: 16px;
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
         right: 16px;
     }
 }
