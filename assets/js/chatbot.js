@@ -26,16 +26,20 @@
     // saving tokens. Keep keys lowercase and punctuation-free for matching.
     const PREMADE_ANSWERS = {
         "tell me about marcs projects":
-            "Marc has built a wide range of projects. Here are a few highlights:\n\n" +
-            "1. **This chatbot** — a voice-enabled assistant wired to a Python/Flask backend with Whisper transcription, all running locally on his own server, setup with Github Actions to make deployments swift and easy.\n" +
-            "2. **Portfolio site** — the responsive, animated site you're looking at right now, built entirely manually back when AI coding wasn't still a thing.\n" +
-            "You can also browse the *Projects* section below for the full details. Want me to go deeper on any of these?",
+            "Marc has built projects across AI, backend development, machine learning, automation, and data analysis. Highlights include:\n\n" +
+            "1. **This Chatbot** - The AI assistant you're talking to now on Marc's portfolio, built with FastAPI and a custom LLM API connected to his self-hosted AI Lab.\n\n" +
+            "2. **AI-powered Email Classification** - An email classification system using a locally hosted LLM through LM Studio, featuring IMAP email ingestion, structured data extraction, and a full-stack dashboard.\n" +
+            "3. **AI-powered Document Processing** - A multi-tenant platform for processing companie's delivery notes with Flask, OAuth 2.0 (Google & Microsoft), WhatsApp integration, secure REST APIs, and AI-powered document extraction.\n" +
+            "4. **Data Analysis Dashboards** - Interactive dashboards with real-time filtering and visualizations for business insights and decision making.\n" +
+            "5. **Real-time Digit Recognition** - A convolutional neural network built with Python and TensorFlow for live handwritten digit recognition.\n" +
+            "6. **Python Data Scraping Tools** - Automated data extraction tools built with Scrapy, using AI or custom rules to identify and collect relevant information.\n" +
+            "You can also explore the Projects section below for more details or ask about any specific project.",
         "does marc have experience with cloud microservices":
             "Yes! Marc has hands-on experience with cloud microservices, including:\n\n" +
             "- **Azure** (Functions, AI Foundry, AI Search, Vector Databases, etc.)\n" +
             "- **Docker** containerization and orchestration\n" +
             "- **REST & gRPC** service design\n" +
-            "- **CI/CD** pipelines for Azure, Github Actions, etc.\n\n" +
+            "- **CI/CD** pipelines with Azure and GitHub Actions\n\n" +
             "Ask me about a specific cloud topic if you'd like more detail."
     };
 
