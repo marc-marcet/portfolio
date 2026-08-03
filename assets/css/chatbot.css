@@ -204,7 +204,7 @@
 }
 
 /* Markdown rendered inside bot messages */
-.chat-msg.bot p { margin: 0 0 6px; }
+.chat-msg.bot p { margin: 0 0 6px; line-height: 1.4 !important; color: var(--text-color); }
 .chat-msg.bot p:last-child { margin-bottom: 0; }
 .chat-msg.bot strong { font-weight: 700; }
 .chat-msg.bot em { font-style: italic; }

@@ -20,27 +20,38 @@
         : {};
 
     // ---- PREMADE ANSWERS ------------------------------------------------
-    // Map of normalized question text -> canned answer (markdown allowed).
+    // Map of normalized question text -> { answer, delay }.
+    //   answer: canned reply (markdown allowed)
+    //   delay:  ms to show the typing indicator before revealing the answer,
+    //           to simulate the AI "thinking". Omit to use PREMADE_DEFAULT_DELAY.
     // When a user's message (or a quick-question click) matches one of these
-    // keys, the answer is shown instantly WITHOUT calling the AI backend,
-    // saving tokens. Keep keys lowercase and punctuation-free for matching.
+    // keys, the answer is shown WITHOUT calling the AI backend, saving tokens.
+    // Keep keys lowercase and punctuation-free for matching.
+    const PREMADE_DEFAULT_DELAY = 1200; // fallback when a entry omits `delay`
+
     const PREMADE_ANSWERS = {
-        "tell me about marcs projects":
-            "Marc has built projects across AI, backend development, machine learning, automation, and data analysis. Highlights include:\n\n" +
-            "1. **This Chatbot** - The AI assistant you're talking to now on Marc's portfolio, built with FastAPI and a custom LLM API connected to his self-hosted AI Lab.\n\n" +
-            "2. **AI-powered Email Classification** - An email classification system using a locally hosted LLM through LM Studio, featuring IMAP email ingestion, structured data extraction, and a full-stack dashboard.\n" +
-            "3. **AI-powered Document Processing** - A multi-tenant platform for processing companie's delivery notes with Flask, OAuth 2.0 (Google & Microsoft), WhatsApp integration, secure REST APIs, and AI-powered document extraction.\n" +
-            "4. **Data Analysis Dashboards** - Interactive dashboards with real-time filtering and visualizations for business insights and decision making.\n" +
-            "5. **Real-time Digit Recognition** - A convolutional neural network built with Python and TensorFlow for live handwritten digit recognition.\n" +
-            "6. **Python Data Scraping Tools** - Automated data extraction tools built with Scrapy, using AI or custom rules to identify and collect relevant information.\n" +
-            "You can also explore the Projects section below for more details or ask about any specific project.",
-        "does marc have experience with cloud microservices":
-            "Yes! Marc has hands-on experience with cloud microservices, including:\n\n" +
-            "- **Azure** (Functions, AI Foundry, AI Search, Vector Databases, etc.)\n" +
-            "- **Docker** containerization and orchestration\n" +
-            "- **REST & gRPC** service design\n" +
-            "- **CI/CD** pipelines with Azure and GitHub Actions\n\n" +
-            "Ask me about a specific cloud topic if you'd like more detail."
+        "tell me about marcs projects": {
+            delay: 1800,
+            answer:
+                "Marc has built projects across AI, backend development, machine learning, automation, and data analysis. Highlights include:\n\n" +
+                "1. **This Chatbot** - The AI assistant you're talking to now on Marc's portfolio, built with FastAPI and a custom LLM API connected to his self-hosted AI Lab.\n\n" +
+                "2. **AI-powered Email Classification** - An email classification system using a locally hosted LLM through LM Studio, featuring IMAP email ingestion, structured data extraction, and a full-stack dashboard.\n\n" +
+                "3. **AI-powered Document Processing** - A multi-tenant platform for processing companie's delivery notes with Flask, OAuth 2.0 (Google & Microsoft), WhatsApp integration, secure REST APIs, and AI-powered document extraction.\n\n" +
+                "4. **Data Analysis Dashboards** - Interactive dashboards with real-time filtering and visualizations for business insights and decision making.\n\n" +
+                "5. **Real-time Digit Recognition** - A convolutional neural network built with Python and TensorFlow for live handwritten digit recognition.\n\n" +
+                "6. **Python Data Scraping Tools** - Automated data extraction tools built with Scrapy, using AI or custom rules to identify and collect relevant information.\n\n" +
+                "You can also explore the Projects section below for more details or ask about any specific project."
+        },
+        "does marc have experience with cloud microservices": {
+            delay: 1500,
+            answer:
+                "Yes! Marc has hands-on experience with cloud microservices, including:\n\n" +
+                "- **Azure** (Functions, AI Foundry, AI Search, Vector Databases, etc.)\n" +
+                "- **Docker** containerization and orchestration\n" +
+                "- **REST & gRPC** service design\n" +
+                "- **CI/CD** pipelines with Azure and GitHub Actions\n\n" +
+                "Ask me about a specific cloud topic if you'd like more detail."
+        }
     };
 
     /**
@@ -61,6 +72,10 @@
      * Supports: **bold**, *italic*, `inline code`, numbered lists,
      * bullet lists, paragraphs and line breaks. HTML is escaped first
      * so user/AI content can't inject markup.
+     *
+     * Block model: consecutive plain-text lines form one <p> (joined
+     * by <br>); a blank line ends the paragraph; consecutive list items
+     * of the same type form one <ol>/<ul> with NO <br> between items.
      */
     function renderMarkdown(md) {
         if (!md) return "";
@@ -70,15 +85,12 @@
             .replace(/</g, "&lt;")
             .replace(/>/g, "&gt;");
 
-        // 2. Split into lines so we can group list items.
+        // 2. Split into lines and group into blocks.
         const lines = html.split(/\r?\n/);
-        const out = [];
-        let inOl = false, inUl = false;
+        const blocks = []; // { type: 'p'|'ol'|'ul', items: [] }
+        let cur = null;
 
-        function closeLists() {
-            if (inOl) { out.push("</ol>"); inOl = false; }
-            if (inUl) { out.push("</ul>"); inUl = false; }
-        }
+        function flush() { if (cur) { blocks.push(cur); cur = null; } }
 
         for (let i = 0; i < lines.length; i++) {
             const line = lines[i];
@@ -86,29 +98,45 @@
             const ulMatch = line.match(/^\s*[-*]\s+(.*)$/);
 
             if (olMatch) {
-                if (inUl) { out.push("</ul>"); inUl = false; }
-                if (!inOl) { out.push("<ol>"); inOl = true; }
-                out.push("<li>" + inlineMd(olMatch[2]) + "</li>");
+                if (!cur || cur.type !== "ol") { flush(); cur = { type: "ol", items: [] }; }
+                cur.items.push(inlineMd(olMatch[2]));
             } else if (ulMatch) {
-                if (inOl) { out.push("</ol>"); inOl = false; }
-                if (!inUl) { out.push("<ul>"); inUl = true; }
-                out.push("<li>" + inlineMd(ulMatch[1]) + "</li>");
+                if (!cur || cur.type !== "ul") { flush(); cur = { type: "ul", items: [] }; }
+                cur.items.push(inlineMd(ulMatch[1]));
             } else if (line.trim() === "") {
-                closeLists();
-                out.push(""); // paragraph break marker
+                // Blank line. Peek ahead: if the next non-blank line is a
+                // list item of the same type, treat this as a separator
+                // WITHIN the list (don't flush) so numbering stays continuous.
+                // Otherwise it's a real paragraph break.
+                let j = i + 1;
+                while (j < lines.length && lines[j].trim() === "") j++;
+                const nextOl = j < lines.length && lines[j].match(/^\s*(\d+)\.\s+(.*)$/);
+                const nextUl = j < lines.length && lines[j].match(/^\s*[-*]\s+(.*)$/);
+                if (cur && cur.type === "ol" && nextOl) {
+                    continue; // stay in the list
+                } else if (cur && cur.type === "ul" && nextUl) {
+                    continue; // stay in the list
+                }
+                flush(); // real paragraph break
             } else {
-                closeLists();
-                out.push("<p>" + inlineMd(line) + "</p>");
+                if (!cur || cur.type !== "p") { flush(); cur = { type: "p", items: [] }; }
+                cur.items.push(inlineMd(line));
             }
         }
-        closeLists();
+        flush();
 
-        // 3. Join paragraphs. Adjacent <p> blocks become separate paragraphs;
-        //    single newlines inside a paragraph become <br>.
-        return out
-            .join("\n")
-            .replace(/<\/p>\n<p>/g, "</p><p>")
-            .replace(/\n/g, "<br>");
+        // 3. Render blocks. Paragraphs join lines with <br>; list items
+        //    join with </li><li> so there are no stray <br> inside lists.
+        let out = "";
+        for (const b of blocks) {
+            if (b.type === "p") {
+                out += "<p>" + b.items.join("<br>") + "</p>";
+            } else {
+                const tag = b.type; // "ol" or "ul"
+                out += "<" + tag + "><li>" + b.items.join("</li><li>") + "</li></" + tag + ">";
+            }
+        }
+        return out;
     }
 
     /** Inline markdown: bold, italic, inline code. */
@@ -301,12 +329,15 @@
             // ---- Premade answer short-circuit (saves AI tokens) -----------
             const canned = PREMADE_ANSWERS[normalizeQuestion(text)];
             if (canned) {
-                // Small artificial delay so the reply feels natural.
+                // Artificial delay so the reply feels like the AI is thinking.
+                const delay = typeof canned.delay === "number"
+                    ? canned.delay
+                    : PREMADE_DEFAULT_DELAY;
                 showTyping();
                 setTimeout(() => {
                     hideTyping();
-                    addBotMessage(canned);
-                }, 350);
+                    addBotMessage(canned.answer);
+                }, delay);
                 return;
             }
 
