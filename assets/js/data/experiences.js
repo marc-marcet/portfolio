@@ -1,55 +1,47 @@
 // data/experiences.js
 window.experiences = [
-    // {
-    //     title: "Python Developer",
-    //     company: "AXA",
-    //     link: "https://www.axa.es/",
-    //     years: "2026 to Present",
-    //     location: "Barcelona, Catalonia, Spain · Remote",
-    //     icons: [
-    //         "assets/img/skills/flask.svg",
-    //         "assets/img/skills/pautomate.svg",
-    //         "assets/img/skills/powerbi.svg",
-    //         "assets/img/skills/azure.svg",
-    //         "assets/img/skills/python.svg"
-    //     ],
-    //     description: `I design and maintain Python-based Azure functions, powering AI chatbots integrated with Copilot Studio, Power Automate, OpenAI models on Azure AI Foundry, and Azure Search. I also built a Python Flask web application from the ground up to serve a custom AI chatbot, handling both the backend logic and integration with LLMs. I add value through Python and Azure CLI automation scripts and visualization tools that greatly improve the speed and efficiency of internal processes. I visualize the data using Power BI and document all the changes cleanly.`
-    // },
     {
-        title: "Python Developer",
-        company: "Occident",
-        link: "https://www.occident.com/",
-        years: "2024 to Present",
-        location: "Barcelona, Catalonia, Spain · Remote",
+        title: "AI Engineer",
+        company: "AXA",
+        link: "https://www.axapartners.es/es",
+        years: "2024 to Present · 2 Years",
+        location: "Barcelona, Catalonia, Spain · Hybrid",
         icons: [
+            "assets/img/skills/sql.svg",
+            "assets/img/skills/postman.svg",
             "assets/img/skills/flask.svg",
-            "assets/img/skills/pautomate.svg",
-            "assets/img/skills/powerbi.svg",
-            "assets/img/skills/azure.svg",
-            "assets/img/skills/python.svg"
+            "assets/img/skills/fastapi.svg",
+            "assets/img/skills/python.svg",
         ],
-        description: `I design and maintain Python-based Azure functions, powering AI chatbots integrated with Copilot Studio, Power Automate, OpenAI models on Azure AI Foundry, and Azure Search. I also built a Python Flask web application from the ground up to serve a custom AI chatbot, handling both the backend logic and integration with LLMs. I add value through Python and Azure CLI automation scripts and visualization tools that greatly improve the speed and efficiency of internal processes. I visualize the data using Power BI and document all the changes cleanly.`
+        description: `
+            • Owned the development of a production AI assistance chatbot used by ~10.000 users monthly, working directly with stakeholders.<br>
+            • Developed Flask, AI-powered transcriptions and automated workflows using LLMs, with a dashboard for stakeholders.<br>
+            • Improved Azure Search RAG performance by reducing file size by 80% and caching common results.<br>
+            • Automated data processing tasks, saving 20 hours of manual work weekly.<br>
+            • Onboarded new team members, helping them understand the project's architecture, workflows, and processes.`
     },
     {
         title: "Python Developer",
         company: "Associació per la Telemàtica Educativa",
         link: null,
-        years: "2022 to 2024",
+        years: "2022 to 2024 · 2 Years",
         location: "Barcelona, Catalonia, Spain · Remote",
         icons: [
-            "assets/img/skills/flask.svg",
-            "assets/img/skills/fastapi.svg",
             "assets/img/skills/wordpress.svg",
             "assets/img/skills/googleanalytics.svg",
-            "assets/img/skills/python.svg"
+            "assets/img/skills/flask.svg",
+            "assets/img/skills/fastapi.svg",
+            "assets/img/skills/python.svg",
         ],
-        description: `Built AI-driven solutions using Flask and FastAPI, including email classification using locally hosted LLMs, social network messaging assistants, and automated AI document processing with REST APIs, with an OAuth 2.0 authentication. I also handled SEO and content management for the education institution’s WordPress platform.`
+        description: `
+            • Built AI-driven solutions with FastAPI, including email classification with LLMs, social network messaging assistants, and automated document processing all using REST APIs and good prompt engineering.<br>
+            • Implemented OAuth 2.0 login with Google and Microsoft options, and managed SEO and content uploads for theeducation institution's website.`
     },
     {
         title: "Backend Developer",
         company: "Smartaos - Architecture of Systems",
         link: "https://smartaos.com/",
-        years: "2020 to 2022",
+        years: "2020 to 2022 · 2 Years",
         location: "Sallent, Catalonia, Spain · Hybrid",
         icons: [
             "assets/img/skills/vue.svg",
@@ -57,7 +49,10 @@ window.experiences = [
             "assets/img/skills/sql.svg",
             "assets/img/skills/python.svg"
         ],
-        description: `I was a junior <strong>backend developer</strong> at Smartaos, where my primary focus was on backend tasks, including log-in systems, emailing, and database structure. I also frequently assisted coworkers with frontend tasks, contributing to <strong>effective Teamwork</strong>. I gained experience in Laravel and developed expertise in <strong>multiplatform and dynamic content website development</strong>. Additionally, I maintained cleanliness and organization on the <strong>databases</strong>, using <strong>Python</strong> to tackle large projects that required <strong>specific approaches and automation</strong>. Due to relocating to Japan for further studies, I had to change to a fully remote work.`
+        description: `
+        • Supported web apps using PHP backend and Python tools.<br>
+        • Built REST APIs and assisted co-workers with frontend tasks.<br>
+        • Managed databases with both MySQL and PostgreSQL.`
     },
     // {
     //     title: "Lead Game Developer",

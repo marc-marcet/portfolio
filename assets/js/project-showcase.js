@@ -52,14 +52,14 @@ const sampleProjects = [
         videoType: 'video/webm',
         skills: ['Unity', 'C#', 'Mobile Game']
     },
-    {
-        id: 'rune-emblem',
-        title: 'Rune Emblem',
-        description: 'A turn based strategy game that uses pathfinding and manages complex data, like all the character stats, skills, modifiers, class traits, inventory and more.',
-        videoUrl: 'assets/vid/rune_emblem.webm',
-        videoType: 'video/webm',
-        skills: ['Unity', 'C#', 'Cloud Save', 'Game Development']
-    }
+    // {
+    //     id: 'rune-emblem',
+    //     title: 'Rune Emblem',
+    //     description: 'A turn based strategy game that uses pathfinding and manages complex data, like all the character stats, skills, modifiers, class traits, inventory and more.',
+    //     videoUrl: 'assets/vid/rune_emblem.webm',
+    //     videoType: 'video/webm',
+    //     skills: ['Unity', 'C#', 'Cloud Save', 'Game Development']
+    // }
 ];
 
 document.addEventListener("DOMContentLoaded", () => {
